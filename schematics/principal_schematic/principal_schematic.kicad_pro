@@ -429,7 +429,7 @@
         "uuid": "e2a7b868-e614-4ef5-a2f2-b1733ce96a84"
       }
     ],
-    "used_designators": "U1-14,X1,INA1,R1-13,#XS1-2,C1-8,FAN1,ENC1,R_{NTC}1,DISP1,DA1,MCU1,VT1-3,R_{shunt}1,R_NTC1,FU1,K1,R_{B}1-3,VD1",
+    "used_designators": "DISP1,R_{NTC}1,DA1,U1-14,MCU1,#XS1-2,C1-8,VD1,FAN1,ENC1,VT1-3,X1,INA1,R_{shunt}1,R_NTC1,FU1,K1,R_{B}1-3,R1-13",
     "variants": []
   },
   "sheets": [
