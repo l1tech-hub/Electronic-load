@@ -23,6 +23,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include "ssd1306.h"
+#include "DisplayMenu.h"
+#include "stm32g4xx_hal_gpio.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -33,6 +37,9 @@ typedef StaticTask_t osStaticThreadDef_t;
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+
+#define LOAD_CONTROL_TASK_PERIOD 20      // milliseconds
+#define INPUT_TASK_PERIOD        100     // milliseconds
 
 /* USER CODE END PD */
 
@@ -56,7 +63,7 @@ TIM_HandleTypeDef htim16;
 
 /* Definitions for DisplayTask */
 osThreadId_t DisplayTaskHandle;
-uint32_t DisplayTaskBuffer[ 512 ];
+uint32_t DisplayTaskBuffer[ 1024 ];
 osStaticThreadDef_t DisplayTaskControlBlock;
 const osThreadAttr_t DisplayTask_attributes = {
   .name = "DisplayTask",
@@ -68,7 +75,7 @@ const osThreadAttr_t DisplayTask_attributes = {
 };
 /* Definitions for InputTask */
 osThreadId_t InputTaskHandle;
-uint32_t InputBuffer[ 128 ];
+uint32_t InputBuffer[ 256 ];
 osStaticThreadDef_t InputControlBlock;
 const osThreadAttr_t InputTask_attributes = {
   .name = "InputTask",
@@ -80,7 +87,7 @@ const osThreadAttr_t InputTask_attributes = {
 };
 /* Definitions for LoadControlTask */
 osThreadId_t LoadControlTaskHandle;
-uint32_t LoadControlTaskBuffer[ 1024 ];
+uint32_t LoadControlTaskBuffer[ 2048 ];
 osStaticThreadDef_t LoadControlTaskControlBlock;
 const osThreadAttr_t LoadControlTask_attributes = {
   .name = "LoadControlTask",
@@ -91,6 +98,8 @@ const osThreadAttr_t LoadControlTask_attributes = {
   .priority = (osPriority_t) osPriorityRealtime,
 };
 /* USER CODE BEGIN PV */
+
+osThreadId_t displayTaskHandle = NULL;
 
 /* USER CODE END PV */
 
@@ -513,17 +522,17 @@ static void MX_TIM3_Init(void)
   htim3.Init.Prescaler = 0;
   htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim3.Init.Period = 65535;
-  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV4;
   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
   sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
-  sConfig.IC1Filter = 8;
+  sConfig.IC1Filter = 15;
   sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
-  sConfig.IC2Filter = 0;
+  sConfig.IC2Filter = 15;
   if (HAL_TIM_Encoder_Init(&htim3, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -665,12 +674,23 @@ static void MX_GPIO_Init(void)
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOF_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, COL_0_Pin|COL_1_Pin|COL_2_Pin|COL_3_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin : PC13 */
+  GPIO_InitStruct.Pin = GPIO_PIN_13;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /*Configure GPIO pins : ROW_0_Pin ROW_1_Pin ROW_2_Pin ROW_3_Pin */
   GPIO_InitStruct.Pin = ROW_0_Pin|ROW_1_Pin|ROW_2_Pin|ROW_3_Pin;
@@ -704,11 +724,12 @@ static void MX_GPIO_Init(void)
 void StartDisplayTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
-  /* Infinite loop */
-  for(;;)
-  {
-    osDelay(1);
-  }
+
+  displayTaskHandle = osThreadGetId();
+  ssd1306_Init();
+
+  RunDisplayTask();
+
   /* USER CODE END 5 */
 }
 
@@ -723,9 +744,38 @@ void StartInputTask(void *argument)
 {
   /* USER CODE BEGIN StartInputTask */
   /* Infinite loop */
+
+  TickType_t last_wakeup_time = xTaskGetTickCount();
+
+  uint16_t position;
+  uint16_t previous_position = __HAL_TIM_GET_COUNTER(&htim3);
+  int16_t position_diff;
+
+  HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
+
+  int disp_current_row = 0;
+  DisplayMenuSelect(disp_current_row);
+
   for(;;)
   {
-    osDelay(1);
+      position = __HAL_TIM_GET_COUNTER(&htim3);
+      position_diff = (int16_t)(position - previous_position);
+
+      if (position_diff > 0) {
+        for (int32_t i = 0; i < position_diff; i += 8) {
+          DisplayMenuDown(&disp_current_row);
+        }
+      }
+      else if (position_diff < 0) {
+        for (int32_t i = 0; i > position_diff; i -= 8) {
+          DisplayMenuUp(&disp_current_row);
+        }
+      }
+      previous_position = position;
+
+
+
+      vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(INPUT_TASK_PERIOD));
   }
   /* USER CODE END StartInputTask */
 }
@@ -741,10 +791,14 @@ void StartLoadControlTask(void *argument)
 {
   /* USER CODE BEGIN StartLoadControlTask */
   /* Infinite loop */
+
+  TickType_t last_wakeup_time = xTaskGetTickCount();
+
   for(;;)
   {
-    osDelay(1);
+      vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(LOAD_CONTROL_TASK_PERIOD));
   }
+
   /* USER CODE END StartLoadControlTask */
 }
 

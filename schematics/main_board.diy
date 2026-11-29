@@ -1326,44 +1326,6 @@
       <striped>false</striped>
       <stripeColor hex="ffff00"/>
     </diylc.connectivity.HookupWire>
-    <diylc.connectivity.HookupWire>
-      <id>c0287d3d-9297-4aed-85b5-e03eeb4d2de3</id>
-      <name>W20</name>
-      <alphaPercent reference="../../diylc.connectivity.HookupWire[2]/alphaPercent"/>
-      <controlPoints2>
-        <point x="0.2" y="2.1"/>
-        <point x="0.02467308" y="2.1359487"/>
-        <point x="-0.22467308" y="1.9640513"/>
-        <point x="-0.5" y="2.0"/>
-      </controlPoints2>
-      <color hex="000000"/>
-      <pointCount>FOUR</pointCount>
-      <style>SOLID</style>
-      <smooth>true</smooth>
-      <lastUpdatePointIndex>-1</lastUpdatePointIndex>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.HookupWire>
-    <diylc.connectivity.HookupWire>
-      <id>d2e31fbf-9586-48a7-b88b-cca0dfbd8dc8</id>
-      <name>W21</name>
-      <alphaPercent reference="../../diylc.connectivity.HookupWire[2]/alphaPercent"/>
-      <controlPoints2>
-        <point x="0.2" y="2.2"/>
-        <point x="0.03333333" y="2.26928203"/>
-        <point x="-0.23333333" y="2.13071797"/>
-        <point x="-0.5" y="2.2"/>
-      </controlPoints2>
-      <color hex="ff3333"/>
-      <pointCount>FOUR</pointCount>
-      <style>SOLID</style>
-      <smooth>true</smooth>
-      <lastUpdatePointIndex>-1</lastUpdatePointIndex>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.HookupWire>
     <diylc.connectivity.OrthogonalWire>
       <id>5bf31627-3b6b-4daf-9250-620f8833380a</id>
       <name>W24</name>
@@ -3056,7 +3018,7 @@
     <diylc.connectivity.HookupWire>
       <id>ca307966-79d8-4c83-84e7-3861c8b3c58f</id>
       <name>W112</name>
-      <alphaPercent reference="../../diylc.connectivity.HookupWire[30]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.HookupWire[28]/alphaPercent"/>
       <controlPoints2>
         <point x="2.3" y="1.6"/>
         <point x="2.47924997" y="1.18398717"/>
