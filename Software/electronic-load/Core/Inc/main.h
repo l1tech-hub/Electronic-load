@@ -79,9 +79,9 @@ void Error_Handler(void);
 #define ROW_2_GPIO_Port GPIOB
 #define ROW_3_Pin GPIO_PIN_15
 #define ROW_3_GPIO_Port GPIOB
-#define FAN_PWM_Pin GPIO_PIN_11
+#define FAN_PWM_Pin GPIO_PIN_10
 #define FAN_PWM_GPIO_Port GPIOA
-#define FAN_TACH_Pin GPIO_PIN_12
+#define FAN_TACH_Pin GPIO_PIN_15
 #define FAN_TACH_GPIO_Port GPIOA
 #define COL_0_Pin GPIO_PIN_3
 #define COL_0_GPIO_Port GPIOB
