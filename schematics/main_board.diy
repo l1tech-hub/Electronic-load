@@ -1001,6 +1001,110 @@
       <pinSpacing value="0.1" unit="in"/>
       <voltage>_63V</voltage>
     </diylc.passive.RadialCeramicDiskCapacitor>
+    <diylc.semiconductors.DIL__IC>
+      <id>a518f64b-02c5-4ca9-ac0d-a7389c2201dc</id>
+      <name>ICL7660</name>
+      <alphaPercent>
+        <value>50</value>
+      </alphaPercent>
+      <value></value>
+      <orientation>DEFAULT</orientation>
+      <pinCount>_8</pinCount>
+      <pinSpacing value="0.1" unit="in"/>
+      <rowSpacing value="0.3" unit="in"/>
+      <controlPoints>
+        <point x="1.7" y="2.3"/>
+        <point x="1.7" y="2.4"/>
+        <point x="1.7" y="2.5"/>
+        <point x="1.7" y="2.6"/>
+        <point x="2.0" y="2.3"/>
+        <point x="2.0" y="2.4"/>
+        <point x="2.0" y="2.5"/>
+        <point x="2.0" y="2.6"/>
+      </controlPoints>
+      <display>BOTH</display>
+      <bodyColor hex="808080"/>
+      <borderColor hex="595959"/>
+      <labelColor hex="ffffff"/>
+      <indentColor hex="595959"/>
+      <displayNumbers>NO</displayNumbers>
+    </diylc.semiconductors.DIL__IC>
+    <diylc.passive.RadialCeramicDiskCapacitor>
+      <id>f7c44845-2652-49d0-982d-e8771fc1e3f6</id>
+      <name>C9</name>
+      <alphaPercent>
+        <value>100</value>
+      </alphaPercent>
+      <length value="0.25" unit="in"/>
+      <width value="0.125" unit="in"/>
+      <points>
+        <point x="2.1" y="2.4"/>
+        <point x="2.1" y="2.6"/>
+        <point x="2.1" y="2.5"/>
+      </points>
+      <bodyColor hex="f0e68c"/>
+      <borderColor hex="a8a162"/>
+      <labelColor hex="000000"/>
+      <leadColor hex="cccccc"/>
+      <display>NAME</display>
+      <flipStanding>false</flipStanding>
+      <labelOrientation>Directional</labelOrientation>
+      <moveLabel>false</moveLabel>
+      <hideShortLeads>false</hideShortLeads>
+      <pinSpacing value="0.1" unit="in"/>
+      <voltage>_63V</voltage>
+    </diylc.passive.RadialCeramicDiskCapacitor>
+    <diylc.passive.RadialCeramicDiskCapacitor>
+      <id>b4270cde-eee0-4e27-a11b-6af7c2e609b4</id>
+      <name>C10</name>
+      <alphaPercent>
+        <value>100</value>
+      </alphaPercent>
+      <length value="0.25" unit="in"/>
+      <width value="0.125" unit="in"/>
+      <points>
+        <point x="1.6" y="2.4"/>
+        <point x="1.6" y="2.6"/>
+        <point x="1.6" y="2.5"/>
+      </points>
+      <bodyColor hex="f0e68c"/>
+      <borderColor hex="a8a162"/>
+      <labelColor hex="000000"/>
+      <leadColor hex="cccccc"/>
+      <display>NAME</display>
+      <flipStanding>false</flipStanding>
+      <labelOrientation>Directional</labelOrientation>
+      <moveLabel>false</moveLabel>
+      <hideShortLeads>false</hideShortLeads>
+      <pinSpacing value="0.1" unit="in"/>
+      <voltage>_63V</voltage>
+    </diylc.passive.RadialCeramicDiskCapacitor>
+    <diylc.passive.Resistor>
+      <id>a00070d6-e030-48d5-b8f0-03c7730eeca6</id>
+      <name>R12</name>
+      <alphaPercent>
+        <value>100</value>
+      </alphaPercent>
+      <length value="0.5" unit="in"/>
+      <width value="0.125" unit="in"/>
+      <points>
+        <point x="2.3" y="2.3"/>
+        <point x="2.6" y="2.3"/>
+        <point x="2.45" y="2.3"/>
+      </points>
+      <bodyColor hex="82cffd"/>
+      <borderColor hex="5b90b1"/>
+      <labelColor hex="000000"/>
+      <leadColor hex="cccccc"/>
+      <display>NAME</display>
+      <flipStanding>false</flipStanding>
+      <labelOrientation>Directional</labelOrientation>
+      <moveLabel>false</moveLabel>
+      <hideShortLeads>false</hideShortLeads>
+      <power>HALF</power>
+      <colorCode>_5_BAND</colorCode>
+      <shape>Standard</shape>
+    </diylc.passive.Resistor>
     <diylc.connectivity.OrthogonalWire>
       <id>cb77b6a1-6508-4872-a758-78465012d2fa</id>
       <name>W3</name>
@@ -1084,29 +1188,11 @@
       <stripeColor hex="ffff00"/>
     </diylc.connectivity.HookupWire>
     <diylc.connectivity.OrthogonalWire>
-      <id>79b565f6-8d71-49f0-a8f8-73fc7c035a23</id>
-      <name>W8</name>
+      <id>a55a4e92-7c12-4fa2-9c84-b5ef1d1aeff1</id>
+      <name>W10</name>
       <alphaPercent>
         <value>51</value>
       </alphaPercent>
-      <controlPoints>
-        <point x="0.7" y="1.3"/>
-        <point x="0.65" y="1.3"/>
-        <point x="0.6" y="1.3"/>
-      </controlPoints>
-      <color hex="00ff00"/>
-      <pointCount>THREE</pointCount>
-      <startDirection>HORIZONTAL</startDirection>
-      <style>SOLID</style>
-      <cornerRadius value="0.05" unit="in"/>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.OrthogonalWire>
-    <diylc.connectivity.OrthogonalWire>
-      <id>a55a4e92-7c12-4fa2-9c84-b5ef1d1aeff1</id>
-      <name>W10</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
       <controlPoints>
         <point x="0.2" y="1.4"/>
         <point x="0.2" y="1.5"/>
@@ -1198,24 +1284,6 @@
       <stripeColor hex="ffff00"/>
     </diylc.connectivity.HookupWire>
     <diylc.connectivity.OrthogonalWire>
-      <id>d167e3d5-ba16-4614-ae99-145e277a8afe</id>
-      <name>W15</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
-      <controlPoints>
-        <point x="0.6" y="1.4"/>
-        <point x="0.65" y="1.4"/>
-        <point x="0.7" y="1.4"/>
-      </controlPoints>
-      <color hex="00ff00"/>
-      <pointCount>THREE</pointCount>
-      <startDirection>HORIZONTAL</startDirection>
-      <style>SOLID</style>
-      <cornerRadius value="0.05" unit="in"/>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.OrthogonalWire>
-    <diylc.connectivity.OrthogonalWire>
       <id>32fb037a-f8ca-4bf6-a47c-f326821f46da</id>
       <name>W17</name>
       <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
@@ -1251,32 +1319,14 @@
       <striped>false</striped>
       <stripeColor hex="ffff00"/>
     </diylc.connectivity.OrthogonalWire>
-    <diylc.connectivity.OrthogonalWire>
-      <id>e976bc02-c61c-4b36-8e7b-6b0ff419aa33</id>
-      <name>W16</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
-      <controlPoints>
-        <point x="0.7" y="1.4"/>
-        <point x="0.75" y="1.4"/>
-        <point x="0.8" y="1.4"/>
-      </controlPoints>
-      <color hex="00ff00"/>
-      <pointCount>THREE</pointCount>
-      <startDirection>HORIZONTAL</startDirection>
-      <style>SOLID</style>
-      <cornerRadius value="0.05" unit="in"/>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.OrthogonalWire>
     <diylc.connectivity.HookupWire>
       <id>72f0e700-8edc-4f58-8f6f-d47c882bd707</id>
       <name>W19</name>
       <alphaPercent reference="../../diylc.connectivity.HookupWire[2]/alphaPercent"/>
       <controlPoints2>
-        <point x="0.8" y="1.4"/>
+        <point x="0.8" y="1.5"/>
         <point x="0.61732051" y="1.51862819"/>
-        <point x="0.38267949" y="1.48137181"/>
+        <point x="0.5" y="1.7"/>
         <point x="0.3" y="1.6"/>
       </controlPoints2>
       <color hex="00ff00"/>
@@ -2657,42 +2707,6 @@
       <stripeColor hex="ffff00"/>
     </diylc.connectivity.OrthogonalWire>
     <diylc.connectivity.OrthogonalWire>
-      <id>cc3a998b-dcf5-480f-864a-58ce84b7fb64</id>
-      <name>W101</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
-      <controlPoints>
-        <point x="2.0" y="1.8"/>
-        <point x="2.0" y="1.9"/>
-        <point x="2.0" y="1.9"/>
-      </controlPoints>
-      <color hex="00ff00"/>
-      <pointCount>THREE</pointCount>
-      <startDirection>HORIZONTAL</startDirection>
-      <style>SOLID</style>
-      <cornerRadius value="0.05" unit="in"/>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.OrthogonalWire>
-    <diylc.connectivity.OrthogonalWire>
-      <id>c189a947-0a8c-449a-aea7-84f76fa5824d</id>
-      <name>W102</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
-      <controlPoints>
-        <point x="2.0" y="1.6"/>
-        <point x="2.0" y="1.8"/>
-        <point x="2.0" y="1.8"/>
-      </controlPoints>
-      <color hex="00ff00"/>
-      <pointCount>THREE</pointCount>
-      <startDirection>HORIZONTAL</startDirection>
-      <style>SOLID</style>
-      <cornerRadius value="0.05" unit="in"/>
-      <gauge>_22</gauge>
-      <striped>false</striped>
-      <stripeColor hex="ffff00"/>
-    </diylc.connectivity.OrthogonalWire>
-    <diylc.connectivity.OrthogonalWire>
       <id>a8ab24b9-7030-4cec-89af-50b27a6deffc</id>
       <name>W103</name>
       <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[3]/alphaPercent"/>
@@ -2806,7 +2820,7 @@
     <diylc.connectivity.OrthogonalWire>
       <id>26401279-f23e-4358-89e8-1b7d97d6d90a</id>
       <name>W2</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[74]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[69]/alphaPercent"/>
       <controlPoints>
         <point x="2.6" y="0.5"/>
         <point x="2.8" y="0.5"/>
@@ -2824,7 +2838,7 @@
     <diylc.connectivity.OrthogonalWire>
       <id>ea874c7f-05a5-483f-a180-e8f07a552f9b</id>
       <name>W5</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[74]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[69]/alphaPercent"/>
       <controlPoints>
         <point x="3.0" y="0.5"/>
         <point x="3.0" y="0.6"/>
@@ -2905,7 +2919,7 @@
     <diylc.connectivity.OrthogonalWire>
       <id>bb1fb5f6-96d5-41d2-9b8f-63fc2955d7d6</id>
       <name>W109</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[74]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[69]/alphaPercent"/>
       <controlPoints>
         <point x="3.0" y="0.2"/>
         <point x="3.0" y="0.3"/>
@@ -2943,7 +2957,7 @@
     <diylc.connectivity.OrthogonalWire>
       <id>1bae5dcf-385b-4ae3-a3a4-c76a393d0116</id>
       <name>W74</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[78]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[73]/alphaPercent"/>
       <controlPoints>
         <point x="2.1" y="1.4"/>
         <point x="2.15" y="1.4"/>
@@ -2961,7 +2975,7 @@
     <diylc.connectivity.OrthogonalWire>
       <id>a1a4081b-a3d5-436a-b4e9-649a4e28cb43</id>
       <name>W110</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[78]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[73]/alphaPercent"/>
       <controlPoints>
         <point x="2.0" y="1.4"/>
         <point x="2.05" y="1.4"/>
@@ -3000,7 +3014,7 @@
     <diylc.connectivity.OrthogonalWire>
       <id>7adfd56b-1e44-4b66-9f4d-c14c70595f0d</id>
       <name>W111</name>
-      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[78]/alphaPercent"/>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[73]/alphaPercent"/>
       <controlPoints>
         <point x="2.3" y="1.5"/>
         <point x="2.3" y="1.6"/>
@@ -3034,6 +3048,449 @@
       <striped>false</striped>
       <stripeColor hex="ffff00"/>
     </diylc.connectivity.HookupWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>9f2ba6ee-bf70-499c-8495-31e27251260a</id>
+      <name>W8</name>
+      <alphaPercent>
+        <value>51</value>
+      </alphaPercent>
+      <controlPoints>
+        <point x="0.7" y="1.2"/>
+        <point x="0.65" y="1.2"/>
+        <point x="0.6" y="1.2"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>5779f788-7bcf-4de6-bf95-a423e8c97637</id>
+      <name>W20</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[77]/alphaPercent"/>
+      <controlPoints>
+        <point x="0.6" y="1.2"/>
+        <point x="0.6" y="1.3"/>
+        <point x="0.6" y="1.3"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>be5012a6-e00d-4672-88f6-0e8aef36d984</id>
+      <name>W15</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[77]/alphaPercent"/>
+      <controlPoints>
+        <point x="0.7" y="1.5"/>
+        <point x="0.65" y="1.5"/>
+        <point x="0.6" y="1.5"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>1f6b3bfe-1029-4bc6-8b5a-00a2196adbe3</id>
+      <name>W16</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[77]/alphaPercent"/>
+      <controlPoints>
+        <point x="0.6" y="1.4"/>
+        <point x="0.6" y="1.5"/>
+        <point x="0.6" y="1.5"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>e33cb8ac-abd3-4327-bab1-8c075804303d</id>
+      <name>W21</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[77]/alphaPercent"/>
+      <controlPoints>
+        <point x="0.7" y="1.5"/>
+        <point x="0.75" y="1.5"/>
+        <point x="0.8" y="1.5"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>c92035f0-e4d5-4d1d-890f-2d1a34ca782f</id>
+      <name>W114</name>
+      <alphaPercent>
+        <value>51</value>
+      </alphaPercent>
+      <controlPoints>
+        <point x="0.0" y="0.0"/>
+        <point x="0.5" y="1.0"/>
+        <point x="1.0" y="1.0"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>1ca8384b-1f2a-494b-bac1-f35697330c47</id>
+      <name>W113</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="1.7" y="2.4"/>
+        <point x="1.65" y="2.4"/>
+        <point x="1.6" y="2.4"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>9bcc2111-3e14-4f4d-af09-ce5f4f3dc907</id>
+      <name>W115</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.0" y="2.4"/>
+        <point x="2.05" y="2.4"/>
+        <point x="2.1" y="2.4"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>a687ca96-8f30-4de1-9df7-9a77526bef97</id>
+      <name>W116</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.1" y="2.6"/>
+        <point x="2.05" y="2.6"/>
+        <point x="2.0" y="2.6"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>fc8017e0-1c17-47bb-88d1-2a875985958a</id>
+      <name>W117</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="1.7" y="2.6"/>
+        <point x="1.65" y="2.6"/>
+        <point x="1.6" y="2.6"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>1cda5575-882c-42d8-bf81-bc9d0c1e2933</id>
+      <name>W118</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="1.3" y="2.4"/>
+        <point x="1.3" y="2.5"/>
+        <point x="1.3" y="2.5"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>c886c297-0053-48de-b497-c4ee3c9faf7d</id>
+      <name>W119</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="1.3" y="2.5"/>
+        <point x="1.65" y="2.5"/>
+        <point x="1.9" y="2.5"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>2bae6c72-c355-4998-b09b-f095bdf04c70</id>
+      <name>W120</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="1.9" y="2.5"/>
+        <point x="1.9" y="2.4"/>
+        <point x="1.9" y="2.4"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>7327d45e-7be1-46b1-889d-82292041ff2e</id>
+      <name>W121</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.0" y="2.4"/>
+        <point x="1.95" y="2.4"/>
+        <point x="1.9" y="2.4"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.HookupWire>
+      <id>875a9ac9-76ae-42ee-bf04-251e1369b27a</id>
+      <name>W122</name>
+      <alphaPercent>
+        <value>50</value>
+      </alphaPercent>
+      <controlPoints2>
+        <point x="3.1" y="0.3"/>
+        <point x="3.2" y="1.0"/>
+        <point x="3.3" y="1.5"/>
+        <point x="2.5" y="2.1"/>
+      </controlPoints2>
+      <color hex="000000"/>
+      <pointCount>FOUR</pointCount>
+      <style>SOLID</style>
+      <smooth>true</smooth>
+      <lastUpdatePointIndex>-1</lastUpdatePointIndex>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.HookupWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>f7054d26-fce5-43b9-845b-7683b914a0cf</id>
+      <name>W123</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.3" y="2.1"/>
+        <point x="2.3" y="2.3"/>
+        <point x="2.3" y="2.3"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>e4c4a5cb-56e9-4756-bc12-d97ee70f432a</id>
+      <name>W124</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.6" y="2.1"/>
+        <point x="2.6" y="2.3"/>
+        <point x="2.6" y="2.3"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.HookupWire>
+      <id>449adee4-77ea-483b-a039-9a30397f5cbb</id>
+      <name>W125</name>
+      <alphaPercent>
+        <value>50</value>
+      </alphaPercent>
+      <controlPoints2>
+        <point x="2.1" y="2.4"/>
+        <point x="2.3" y="2.5"/>
+        <point x="2.4" y="2.4"/>
+        <point x="2.6" y="2.3"/>
+      </controlPoints2>
+      <color hex="00ff00"/>
+      <pointCount>FOUR</pointCount>
+      <style>SOLID</style>
+      <smooth>true</smooth>
+      <lastUpdatePointIndex>-1</lastUpdatePointIndex>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.HookupWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>51198dfd-2a1b-4169-90d5-9bb69ea07857</id>
+      <name>W101</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="1.9" y="1.9"/>
+        <point x="1.9" y="1.7"/>
+        <point x="1.9" y="1.7"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>4d5aebfd-597d-4fc3-a57a-d68bbe54497a</id>
+      <name>W102</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.0" y="1.7"/>
+        <point x="1.95" y="1.7"/>
+        <point x="1.9" y="1.7"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>70340a3d-93f0-4bdf-8849-2e5fbf45ecab</id>
+      <name>W126</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.0" y="1.6"/>
+        <point x="2.0" y="1.7"/>
+        <point x="2.0" y="1.7"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.HookupWire>
+      <id>f2b6b931-0b3e-4dbf-aadf-8a46b2c2b0f9</id>
+      <name>W127</name>
+      <alphaPercent reference="../../diylc.connectivity.HookupWire[31]/alphaPercent"/>
+      <controlPoints2>
+        <point x="2.2" y="2.6"/>
+        <point x="2.0640513" y="2.35065384"/>
+        <point x="2.3" y="2.0"/>
+        <point x="2.0" y="1.8"/>
+      </controlPoints2>
+      <color hex="00ff00"/>
+      <pointCount>FOUR</pointCount>
+      <style>SOLID</style>
+      <smooth>true</smooth>
+      <lastUpdatePointIndex>-1</lastUpdatePointIndex>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.HookupWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>03e75770-90b1-438d-95b1-c85d54eb8c86</id>
+      <name>W128</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.1" y="2.6"/>
+        <point x="2.15" y="2.6"/>
+        <point x="2.2" y="2.6"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
+    <diylc.connectivity.OrthogonalWire>
+      <id>b82e2282-f36c-4eab-8aa6-612e4018e5ee</id>
+      <name>W129</name>
+      <alphaPercent reference="../../diylc.connectivity.OrthogonalWire[82]/alphaPercent"/>
+      <controlPoints>
+        <point x="2.0" y="2.3"/>
+        <point x="2.0" y="2.1"/>
+        <point x="2.0" y="2.1"/>
+      </controlPoints>
+      <color hex="00ff00"/>
+      <pointCount>THREE</pointCount>
+      <startDirection>HORIZONTAL</startDirection>
+      <style>SOLID</style>
+      <cornerRadius value="0.05" unit="in"/>
+      <gauge>_22</gauge>
+      <striped>false</striped>
+      <stripeColor hex="ffff00"/>
+    </diylc.connectivity.OrthogonalWire>
     <diylc.misc.Label>
       <id>3e89e5e6-c353-4439-8e60-5cc8dc1324c1</id>
       <name>LAB1</name>
@@ -3104,7 +3561,7 @@
       <id>6f5c3b0c-ffbe-4cde-8344-b917d3137e2c</id>
       <name>LAB7</name>
       <point x="4.5" y="2.4"/>
-      <text>R10=1.6k&lt;br&gt;R11=100</text>
+      <text>R10=1.6k&lt;br&gt;R11=100&lt;br&gt;R12=47k</text>
       <font name="Dialog.plain" size="14" style="0"/>
       <color hex="000000"/>
       <horizontalAlignment>CENTER</horizontalAlignment>
@@ -3116,6 +3573,17 @@
       <name>LAB8</name>
       <point x="4.0" y="2.4"/>
       <text>C8=100nF</text>
+      <font name="Dialog.plain" size="14" style="0"/>
+      <color hex="000000"/>
+      <horizontalAlignment>CENTER</horizontalAlignment>
+      <verticalAlignment>CENTER</verticalAlignment>
+      <orientation>DEFAULT</orientation>
+    </diylc.misc.Label>
+    <diylc.misc.Label>
+      <id>d7267ee5-689b-4213-a920-c41882eb630a</id>
+      <name>LAB9</name>
+      <point x="4.0" y="2.8"/>
+      <text>C9=10uF&lt;br&gt;C10=10uF</text>
       <font name="Dialog.plain" size="14" style="0"/>
       <color hex="000000"/>
       <horizontalAlignment>CENTER</horizontalAlignment>
