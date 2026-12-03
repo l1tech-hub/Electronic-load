@@ -1,0 +1,89 @@
+stm32g431:
+  type: web
+  title: STM32G431x6 STM32G431x8 STM32G431xB
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["STMicroelectronics"]
+  url: https://www.st.com/resource/en/datasheet/stm32g431cb.pdf
+
+rm0440:
+  type: web
+  title: STM32G4 Series advanced Arm-based 32-bit MCUs
+  genre: Reference manual
+  affiliated:
+    - role: collaborator
+      names: ["STMicroelectronics"]
+  url: https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+
+um2570:
+  type: web
+  title: Description of STM32G4 HAL and low-layer drivers
+  genre: User manual
+  affiliated:
+    - role: collaborator
+      names: ["STMicroelectronics"]
+  url: https://www.st.com/resource/en/user_manual/um2570-description-of-stm32g4-hal-and-lowlayer-drivers-stmicroelectronics.pdf
+
+ina826:
+  type: web
+  title: INA826 Precision, Low Power, 3-V to 36-V Instrumentation Amplifier With Rail-to-Rail Output
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["Texas Instruments"]
+  url: https://www.ti.com/lit/ds/symlink/ina826.pdf
+
+opa2197:
+  type: web
+  title: OPAx197 36-V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifiers
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["Texas Instruments"]
+  url: https://www.ti.com/lit/ds/symlink/opa2197.pdf
+
+irfp250n:
+  type: web
+  title: IRFP250N Power MOSFET
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["Infineon Technologies"]
+  url: https://www.infineon.com/assets/row/public/documents/24/49/infineon-irfp250n-datasheet-en.pdf
+
+ld1117:
+  type: web
+  title: LD1117 Low drop fixed and adjustable positive voltage regulators
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["STMicroelectronics"]
+  url: https://www.st.com/resource/en/datasheet/ld1117.pdf
+
+ssd1306:
+  type: web
+  title: SSD1306 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver with Controller
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["Solomon Systech"]
+  url: https://www.solomon-systech.com/en/product/SSD1306
+
+freertos:
+  type: web
+  title: FreeRTOS real-time operating system for microcontrollers
+  genre: Documentation
+  affiliated:
+    - role: collaborator
+      names: ["Amazon Web Services"]
+  url: https://www.freertos.org/
+
+ntc57045:
+  type: web
+  title: NTC thermistors for temperature measurement. Probe assemblies B57045K
+  genre: Datasheet
+  affiliated:
+    - role: collaborator
+      names: ["TDK Electronics"]
+  url: https://product.tdk.com/system/files/dam/doc/product/sensor/ntc/ntc_assy/data_sheet/50/db/ntc/ntc_probe_ass_k45.pdf

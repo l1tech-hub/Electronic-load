@@ -23,13 +23,13 @@
 #include "document/components-selection-justification.typ"
 
 // Разработка принципиальной электрической схемы устройства
-// #include "document/electrical-schematic-diagram-development.typ"
+#include "document/electrical-schematic-diagram-development.typ"
 
 // Разработка программного обеспечения
-// #include "document/software-development.typ"
+#include "document/software-development.typ"
 
 // Заключение
-// #include "document/conclusion.typ"
+#include "document/conclusion.typ"
 
 #bibliography("sources.yml")
 
