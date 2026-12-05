@@ -49,7 +49,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Drivers/ssd1306/ssd1306_tests.c
     Drivers/ssd1306/ssd1306_fonts.c
 
-    Core/Src/DisplayMenu.c
+    Core/Src/Display.c
+    Core/Src/KeyboardRead.c
 )
 
 # Add include paths

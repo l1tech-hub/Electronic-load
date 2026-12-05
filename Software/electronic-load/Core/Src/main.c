@@ -24,13 +24,15 @@
 /* USER CODE BEGIN Includes */
 
 #include "ssd1306.h"
-#include "DisplayMenu.h"
+#include "Display.h"
+#include "KeyboadRead.h"
 #include "stm32g4xx_hal_gpio.h"
 
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 typedef StaticTask_t osStaticThreadDef_t;
+typedef StaticEventGroup_t osStaticEventGroupDef_t;
 /* USER CODE BEGIN PTD */
 
 /* USER CODE END PTD */
@@ -40,6 +42,10 @@ typedef StaticTask_t osStaticThreadDef_t;
 
 #define LOAD_CONTROL_TASK_PERIOD 20      // milliseconds
 #define INPUT_TASK_PERIOD        100     // milliseconds
+
+#define DISPLAY_READY (1U << 0)
+
+#define ENCODER_TICK             4       // using encoder mode
 
 /* USER CODE END PD */
 
@@ -77,7 +83,7 @@ const osThreadAttr_t DisplayTask_attributes = {
 };
 /* Definitions for InputTask */
 osThreadId_t InputTaskHandle;
-uint32_t InputBuffer[ 256 ];
+uint32_t InputBuffer[ 512 ];
 osStaticThreadDef_t InputControlBlock;
 const osThreadAttr_t InputTask_attributes = {
   .name = "InputTask",
@@ -98,6 +104,14 @@ const osThreadAttr_t LoadControlTask_attributes = {
   .cb_mem = &LoadControlTaskControlBlock,
   .cb_size = sizeof(LoadControlTaskControlBlock),
   .priority = (osPriority_t) osPriorityRealtime,
+};
+/* Definitions for DisplayInitEvent */
+osEventFlagsId_t DisplayInitEventHandle;
+osStaticEventGroupDef_t DisplayInitEventControlBlock;
+const osEventFlagsAttr_t DisplayInitEvent_attributes = {
+  .name = "DisplayInitEvent",
+  .cb_mem = &DisplayInitEventControlBlock,
+  .cb_size = sizeof(DisplayInitEventControlBlock),
 };
 /* USER CODE BEGIN PV */
 
@@ -204,6 +218,10 @@ int main(void)
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
+
+  /* Create the event(s) */
+  /* creation of DisplayInitEvent */
+  DisplayInitEventHandle = osEventFlagsNew(&DisplayInitEvent_attributes);
 
   /* USER CODE BEGIN RTOS_EVENTS */
   /* add events, ... */
@@ -576,17 +594,17 @@ static void MX_TIM3_Init(void)
   htim3.Init.Prescaler = 0;
   htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim3.Init.Period = 65535;
-  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV4;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
   sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
-  sConfig.IC1Filter = 15;
+  sConfig.IC1Filter = 2;
   sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
-  sConfig.IC2Filter = 15;
+  sConfig.IC2Filter = 4;
   if (HAL_TIM_Encoder_Init(&htim3, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -733,7 +751,7 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pin = COL_0_Pin|COL_1_Pin|COL_2_Pin|COL_3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_MEDIUM;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
@@ -759,7 +777,15 @@ void StartDisplayTask(void *argument)
   displayTaskHandle = osThreadGetId();
   ssd1306_Init();
 
-  RunDisplayTask();
+  DisplayOperMenuInit();
+  osEventFlagsSet(DisplayInitEventHandle, DISPLAY_READY);
+
+  for (;;) {
+          
+    RunDisplayTask();
+
+    taskYIELD();
+  }
 
   /* USER CODE END 5 */
 }
@@ -777,36 +803,65 @@ void StartInputTask(void *argument)
   /* Infinite loop */
 
   TickType_t last_wakeup_time = xTaskGetTickCount();
-
-  uint16_t position;
-  uint16_t previous_position = __HAL_TIM_GET_COUNTER(&htim3);
-  int16_t position_diff;
-
   HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
 
-  int disp_current_row = 0;
-  DisplayMenuSelect(disp_current_row);
+  osEventFlagsWait(
+      DisplayInitEventHandle,
+      DISPLAY_READY,
+      osFlagsWaitAny | osFlagsNoClear,
+      osWaitForever
+  );
+
+  bool oper_menu = 1;
+  int oper_menu_rows = 3;
+  int oper_menu_row = 0;
+  DisplayMenuSelect(0);
+  bool current_screen = 0;
+
+  uint16_t previous_position = __HAL_TIM_GET_COUNTER(&htim3);
+  int16_t position_diff = 0;
+
+  Key_state_t col_3_keys[4];
 
   for(;;)
   {
-      position = __HAL_TIM_GET_COUNTER(&htim3);
-      position_diff = (int16_t)(position - previous_position);
+    uint16_t position = __HAL_TIM_GET_COUNTER(&htim3);
+    KeyboadScanCol3(col_3_keys);
 
-      if (position_diff > 0) {
-        for (int32_t i = 0; i < position_diff; i += 8) {
-          DisplayMenuDown(&disp_current_row);
-        }
+    position_diff += (int16_t)(position - previous_position);
+    previous_position = position;
+
+    if (oper_menu == 1) {
+
+      for (;position_diff >= ENCODER_TICK; position_diff -= ENCODER_TICK) {
+          DisplayMenuDown(&oper_menu_row, oper_menu_rows);
       }
-      else if (position_diff < 0) {
-        for (int32_t i = 0; i > position_diff; i -= 8) {
-          DisplayMenuUp(&disp_current_row);
-        }
+      for (;position_diff <= -ENCODER_TICK; position_diff += ENCODER_TICK) {
+          DisplayMenuUp(&oper_menu_row, oper_menu_rows);
       }
-      previous_position = position;
+
+      if (oper_menu_row == 0 && col_3_keys[3].pressed) {
+        oper_menu = 0;
+        current_screen = 1;
+        DisplayCurrentScreenInit();
+      }
+    }
+
+    if (current_screen == 1) {
+
+      if (col_3_keys[1].pressed) {
+        oper_menu = 1;
+        current_screen = 0;
+        DisplayOperMenuInit();
+        DisplayMenuSelect(0);
+      }
+    }
 
 
 
-      vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(INPUT_TASK_PERIOD));
+
+
+    vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(INPUT_TASK_PERIOD));
   }
   /* USER CODE END StartInputTask */
 }
@@ -827,7 +882,7 @@ void StartLoadControlTask(void *argument)
 
   for(;;)
   {
-      vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(LOAD_CONTROL_TASK_PERIOD));
+    vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(LOAD_CONTROL_TASK_PERIOD));
   }
 
   /* USER CODE END StartLoadControlTask */
