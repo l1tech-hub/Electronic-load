@@ -40,7 +40,7 @@ typedef StaticEventGroup_t osStaticEventGroupDef_t;
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
-#define LOAD_CONTROL_TASK_PERIOD 20      // milliseconds
+#define LOAD_CONTROL_TASK_PERIOD 30      // milliseconds
 #define INPUT_TASK_PERIOD        100     // milliseconds
 
 #define DISPLAY_READY (1U << 0)
@@ -117,6 +117,10 @@ const osEventFlagsAttr_t DisplayInitEvent_attributes = {
 
 osThreadId_t displayTaskHandle = NULL;
 
+bool oper_menu = 1;
+bool current_screen = 0;
+
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -183,6 +187,9 @@ int main(void)
   MX_TIM8_Init();
   MX_USB_PCD_Init();
   /* USER CODE BEGIN 2 */
+
+  HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
+  HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED);
 
   /* USER CODE END 2 */
 
@@ -812,11 +819,9 @@ void StartInputTask(void *argument)
       osWaitForever
   );
 
-  bool oper_menu = 1;
   int oper_menu_rows = 3;
   int oper_menu_row = 0;
   DisplayMenuSelect(0);
-  bool current_screen = 0;
 
   uint16_t previous_position = __HAL_TIM_GET_COUNTER(&htim3);
   int16_t position_diff = 0;
@@ -849,6 +854,11 @@ void StartInputTask(void *argument)
 
     if (current_screen == 1) {
 
+      DisplayScreenSetStatus(idle);
+      DisplayScreenSetVoltage(50.0);
+      DisplayScreenSetTemperature(9);
+      DisplayScreenSetPower(90);
+        
       if (col_3_keys[1].pressed) {
         oper_menu = 1;
         current_screen = 0;
@@ -882,6 +892,23 @@ void StartLoadControlTask(void *argument)
 
   for(;;)
   {
+    uint32_t adc_value = 0;
+    
+    HAL_ADC_Start(&hadc2);
+    if (HAL_ADC_PollForConversion(&hadc2, 5) == HAL_OK)
+    {
+      adc_value = HAL_ADC_GetValue(&hadc2);
+    }
+    HAL_ADC_Stop(&hadc2);
+
+    double current = (double)adc_value * (3.31 / 16380.0 * 100.0 / 3.0);
+
+    if (current_screen) {
+
+        DisplayScreenSetCurrent(current);
+    }
+
+
     vTaskDelayUntil(&last_wakeup_time, pdMS_TO_TICKS(LOAD_CONTROL_TASK_PERIOD));
   }
 

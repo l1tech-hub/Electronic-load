@@ -4,6 +4,8 @@
 #include "ssd1306_fonts.h"
 #include "cmsis_os.h"
 
+#include <stdio.h>
+
 
 
 inline void DisplayOperMenuInit() {
@@ -91,13 +93,20 @@ inline void DisplayCurrentScreenInit() {
   ssd1306_SetCursor(0, 13);
   ssd1306_WriteString("Set: ", Font_7x10, White);
   ssd1306_Line(0, 23, 128, 23, White);
+  ssd1306_SetCursor(67, 32);
+  ssd1306_WriteString("V", Font_7x10, White);
+  ssd1306_SetCursor(67, 53);
+  ssd1306_WriteString("A", Font_7x10, White);
+  ssd1306_DrawCircle(119, 31, 1, White);
+  ssd1306_SetCursor(121, 32);
+  ssd1306_WriteString("C", Font_7x10, White);
+  ssd1306_SetCursor(119, 52);
+  ssd1306_WriteString("W", Font_7x10, White);
 }
 
-inline void DisplayCurrentScreenSetStatus(LoadStatus status) {
+inline void DisplayScreenSetStatus(LoadStatus status) {
 
-  ssd1306_Fill(Black);
-  ssd1306_SetCursor(0, 30);
-
+  ssd1306_SetCursor(52, 0);
   switch (status) {
     case idle: 
       ssd1306_WriteString("idle", Font_7x10, White);
@@ -114,3 +123,56 @@ inline void DisplayCurrentScreenSetStatus(LoadStatus status) {
   }                
 }
 
+inline void DisplayScreenSetVoltage(double voltage) {
+
+  char voltage_str[12];
+  uint32_t voltage_mv = (uint32_t)(voltage * 1000.0f);
+
+  snprintf(
+      voltage_str,
+      sizeof(voltage_str),
+      "%lu.%03lu",
+      (unsigned long)(voltage_mv / 1000),
+      (unsigned long)((voltage_mv % 1000) / 10)
+  );
+  
+  ssd1306_SetCursor(0, 26);
+  ssd1306_WriteString(voltage_str, Font_11x18, White);
+}
+
+inline void DisplayScreenSetCurrent(double current) {
+
+  char current_str[12];
+  uint32_t current_mv = (uint32_t)(current * 1000.0f);
+
+  snprintf(
+      current_str,
+      sizeof(current_str),
+      "%lu.%03lu",
+      (unsigned long)(current_mv / 1000),
+      (unsigned long)((current_mv % 1000) / 10)
+  );
+  
+  ssd1306_SetCursor(0, 46);
+  ssd1306_WriteString(current_str, Font_11x18, White);
+}
+
+inline void DisplayScreenSetTemperature(unsigned temperature) {
+
+  char temperature_str[4];
+
+  unsigned shift = 3 - snprintf(temperature_str, sizeof(temperature_str), "%u", temperature);
+  
+  ssd1306_SetCursor(84 + shift * 11, 26);
+  ssd1306_WriteString(temperature_str, Font_11x18, White);
+}
+
+inline void DisplayScreenSetPower(unsigned power) {
+
+  char power_str[4];
+
+  unsigned shift = 3 - snprintf(power_str, sizeof(power_str), "%u", power);
+  
+  ssd1306_SetCursor(84 + shift * 11, 46);
+  ssd1306_WriteString(power_str, Font_11x18, White);
+}
