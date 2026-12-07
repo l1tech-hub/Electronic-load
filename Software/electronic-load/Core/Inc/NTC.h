@@ -78,7 +78,7 @@ static const struct
 #define ADC_REFERENCE             3.3f
 #define SUPPLY_VOLTAGE            5.0f
 
-#define NTC_TOLERANCE_CALIBRATION 1.09
+#define NTC_TOLERANCE_CALIBRATION 0.89f
 
 
 

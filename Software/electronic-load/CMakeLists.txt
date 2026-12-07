@@ -34,6 +34,20 @@ enable_language(C ASM)
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
 
+add_compile_options(
+    -mcpu=cortex-m4
+    -mthumb
+    -mfpu=fpv4-sp-d16
+    -mfloat-abi=hard
+)
+
+add_link_options(
+    -mcpu=cortex-m4
+    -mthumb
+    -mfpu=fpv4-sp-d16
+    -mfloat-abi=hard
+)
+
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
@@ -51,6 +65,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 
     Core/Src/Display.c
     Core/Src/KeyboardRead.c
+    Core/Src/NTC.c
+    Core/Src/MovingAverage.c
 )
 
 # Add include paths

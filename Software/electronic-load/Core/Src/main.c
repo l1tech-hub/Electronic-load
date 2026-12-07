@@ -23,10 +23,14 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include "stm32g4xx_hal_gpio.h"
+
 #include "ssd1306.h"
 #include "Display.h"
 #include "KeyboadRead.h"
-#include "stm32g4xx_hal_gpio.h"
+#include "NTC.h"
+#include "MovingAverage.h"
+
 
 /* USER CODE END Includes */
 
@@ -40,13 +44,16 @@ typedef StaticEventGroup_t osStaticEventGroupDef_t;
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
-#define LOAD_CONTROL_TASK_PERIOD 30      // milliseconds
+#define LOAD_CONTROL_TASK_PERIOD 25      // milliseconds
 #define INPUT_TASK_PERIOD        100     // milliseconds
 
 #define DISPLAY_READY (1U << 0)
 
 #define ENCODER_TICK             4       // using encoder mode
 
+#define REF_VOLTAGE              3.315
+#define VOLTAGE_SNS_COEF         (3.232 + 46.0) / 3.232 * 1.1
+#define CURRENT_SNS_COEF         10.0 / 3.0
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -145,6 +152,20 @@ void StartLoadControlTask(void *argument);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+void FanSetDuty(uint8_t duty) {
+
+    if (duty > 100)
+        duty = 100;
+
+    uint32_t arr = __HAL_TIM_GET_AUTORELOAD(&htim2);
+
+    uint32_t timer_duty = 100U - duty;
+
+    uint32_t compare = ((arr + 1U) * timer_duty) / 100U;
+
+    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_4, compare);
+}
 
 /* USER CODE END 0 */
 
@@ -326,11 +347,11 @@ static void MX_ADC1_Init(void)
   hadc1.Init.Resolution = ADC_RESOLUTION_12B;
   hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc1.Init.GainCompensation = 0;
-  hadc1.Init.ScanConvMode = ADC_SCAN_DISABLE;
+  hadc1.Init.ScanConvMode = ADC_SCAN_ENABLE;
   hadc1.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
   hadc1.Init.LowPowerAutoWait = DISABLE;
   hadc1.Init.ContinuousConvMode = ENABLE;
-  hadc1.Init.NbrOfConversion = 1;
+  hadc1.Init.NbrOfConversion = 2;
   hadc1.Init.DiscontinuousConvMode = DISABLE;
   hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
   hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
@@ -356,12 +377,22 @@ static void MX_ADC1_Init(void)
 
   /** Configure Regular Channel
   */
-  sConfig.Channel = ADC_CHANNEL_3;
+  sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_1;
-  sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
+  sConfig.SamplingTime = ADC_SAMPLETIME_640CYCLES_5;
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
+  if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Configure Regular Channel
+  */
+  sConfig.Channel = ADC_CHANNEL_3;
+  sConfig.Rank = ADC_REGULAR_RANK_2;
+  sConfig.SamplingTime = ADC_SAMPLETIME_2CYCLES_5;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -551,7 +582,7 @@ static void MX_TIM2_Init(void)
   htim2.Instance = TIM2;
   htim2.Init.Prescaler = 0;
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 4294967295;
+  htim2.Init.Period = 6399;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_PWM_Init(&htim2) != HAL_OK)
@@ -828,6 +859,8 @@ void StartInputTask(void *argument)
 
   Key_state_t col_3_keys[4];
 
+
+
   for(;;)
   {
     uint16_t position = __HAL_TIM_GET_COUNTER(&htim3);
@@ -855,8 +888,6 @@ void StartInputTask(void *argument)
     if (current_screen == 1) {
 
       DisplayScreenSetStatus(idle);
-      DisplayScreenSetVoltage(50.0);
-      DisplayScreenSetTemperature(9);
       DisplayScreenSetPower(90);
         
       if (col_3_keys[1].pressed) {
@@ -890,22 +921,52 @@ void StartLoadControlTask(void *argument)
 
   TickType_t last_wakeup_time = xTaskGetTickCount();
 
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
+  FanSetDuty(0);
+
+  uint32_t adc_current = 0;
+  uint32_t adc_voltage = 0;
+  uint32_t adc_temperature = 0;
+  float voltage;
+  float temperature;
+  float current;
+
+  MovingAverage voltage_filter;
+  MovingAverage current_filter;
+  MovingAverage temperature_filter;
+  MAInit(&voltage_filter);
+  MAInit(&current_filter);
+  MAInit(&temperature_filter);
+  
+
+
   for(;;)
   {
-    uint32_t adc_value = 0;
-    
+    HAL_ADC_Start(&hadc1);
+    if (HAL_ADC_PollForConversion(&hadc1, 5) == HAL_OK) {
+      adc_voltage = HAL_ADC_GetValue(&hadc1);
+    }
+    if (HAL_ADC_PollForConversion(&hadc1, 5) == HAL_OK) {
+      adc_temperature = HAL_ADC_GetValue(&hadc1);
+    }
+    HAL_ADC_Stop(&hadc1);
+
+    voltage = (float)adc_voltage * (REF_VOLTAGE / 65536.0 * VOLTAGE_SNS_COEF);
+    temperature = NTCGetTemperature(adc_temperature);
+
     HAL_ADC_Start(&hadc2);
-    if (HAL_ADC_PollForConversion(&hadc2, 5) == HAL_OK)
-    {
-      adc_value = HAL_ADC_GetValue(&hadc2);
+    if (HAL_ADC_PollForConversion(&hadc2, 5) == HAL_OK) {
+      adc_current = HAL_ADC_GetValue(&hadc2);
     }
     HAL_ADC_Stop(&hadc2);
 
-    double current = (double)adc_value * (3.31 / 16380.0 * 100.0 / 3.0);
+    current = (float)adc_current * (REF_VOLTAGE / 16380.0 * CURRENT_SNS_COEF);
 
     if (current_screen) {
 
-        DisplayScreenSetCurrent(current);
+      DisplayScreenSetVoltage(MAUpdate(&voltage_filter, voltage));
+      DisplayScreenSetCurrent(MAUpdate(&current_filter, current));
+      DisplayScreenSetTemperature((unsigned)MAUpdate(&temperature_filter, temperature));
     }
 
 
