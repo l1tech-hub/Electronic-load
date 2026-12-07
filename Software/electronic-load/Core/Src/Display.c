@@ -106,13 +106,15 @@ inline void DisplayCurrentScreenInit() {
 
 inline void DisplayScreenSetStatus(LoadStatus status) {
 
+  ssd1306_FillRectangle(52, 0, 128, 7, Black);
   ssd1306_SetCursor(52, 0);
+
   switch (status) {
     case idle: 
       ssd1306_WriteString("idle", Font_7x10, White);
       break;
     case running: 
-      ssd1306_WriteString("runnung", Font_7x10, White);
+      ssd1306_WriteString("running", Font_7x10, White);
       break;
     case overheat:
       ssd1306_WriteString("overheat", Font_7x10, White);
@@ -123,7 +125,7 @@ inline void DisplayScreenSetStatus(LoadStatus status) {
   }                
 }
 
-inline void DisplayScreenSetVoltage(double voltage) {
+inline void DisplayScreenSetVoltage(float voltage) {
 
   char voltage_str[12];
   uint32_t voltage_mv = (uint32_t)(voltage * 1000.0f);
@@ -133,14 +135,15 @@ inline void DisplayScreenSetVoltage(double voltage) {
       sizeof(voltage_str),
       "%lu.%03lu",
       (unsigned long)(voltage_mv / 1000),
-      (unsigned long)((voltage_mv % 1000) / 10)
+      (unsigned long)((voltage_mv % 1000))
   );
   
+  ssd1306_FillRectangle(0, 26, 65, 44, Black);
   ssd1306_SetCursor(0, 26);
   ssd1306_WriteString(voltage_str, Font_11x18, White);
 }
 
-inline void DisplayScreenSetCurrent(double current) {
+inline void DisplayScreenSetCurrent(float current) {
 
   char current_str[12];
   uint32_t current_mv = (uint32_t)(current * 1000.0f);
@@ -150,9 +153,10 @@ inline void DisplayScreenSetCurrent(double current) {
       sizeof(current_str),
       "%lu.%03lu",
       (unsigned long)(current_mv / 1000),
-      (unsigned long)((current_mv % 1000) / 10)
+      (unsigned long)((current_mv % 1000))
   );
   
+  ssd1306_FillRectangle(0, 46, 65, 64, Black);
   ssd1306_SetCursor(0, 46);
   ssd1306_WriteString(current_str, Font_11x18, White);
 }
@@ -163,6 +167,7 @@ inline void DisplayScreenSetTemperature(unsigned temperature) {
 
   unsigned shift = 3 - snprintf(temperature_str, sizeof(temperature_str), "%u", temperature);
   
+  ssd1306_FillRectangle(84, 26, 118, 44, Black);
   ssd1306_SetCursor(84 + shift * 11, 26);
   ssd1306_WriteString(temperature_str, Font_11x18, White);
 }
@@ -173,6 +178,7 @@ inline void DisplayScreenSetPower(unsigned power) {
 
   unsigned shift = 3 - snprintf(power_str, sizeof(power_str), "%u", power);
   
+  ssd1306_FillRectangle(84, 46, 118, 64, Black);
   ssd1306_SetCursor(84 + shift * 11, 46);
   ssd1306_WriteString(power_str, Font_11x18, White);
 }

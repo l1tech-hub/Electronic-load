@@ -29,9 +29,9 @@ void DisplayCurrentScreenInit();
 
 void DisplayScreenSetStatus(LoadStatus status);
 
-void DisplayScreenSetVoltage(double voltage);
+void DisplayScreenSetVoltage(float voltage);
 
-void DisplayScreenSetCurrent(double current);
+void DisplayScreenSetCurrent(float current);
 
 void DisplayScreenSetTemperature(unsigned temperature);
 
