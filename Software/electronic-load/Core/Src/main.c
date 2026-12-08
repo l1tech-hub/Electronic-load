@@ -126,9 +126,7 @@ const osEventFlagsAttr_t DisplayInitEvent_attributes = {
 
 osThreadId_t displayTaskHandle = NULL;
 
-bool oper_menu = 1;
-bool current_screen = 0;
-
+DisplayState display_state = DISP_STATE_OPER_MENU;
 
 /* USER CODE END PV */
 
@@ -822,6 +820,10 @@ void StartDisplayTask(void *argument)
 
   for (;;) {
           
+    if (display_state == DISP_STATE_SET_CURRENT) {
+      
+    }
+
     RunDisplayTask();
 
     taskYIELD();
@@ -871,7 +873,7 @@ void StartInputTask(void *argument)
     position_diff += (int16_t)(position - previous_position);
     previous_position = position;
 
-    if (oper_menu == 1) {
+    if (display_state == DISP_STATE_OPER_MENU) {
 
       for (;position_diff >= ENCODER_TICK; position_diff -= ENCODER_TICK) {
           DisplayMenuDown(&oper_menu_row, oper_menu_rows);
@@ -881,21 +883,23 @@ void StartInputTask(void *argument)
       }
 
       if (oper_menu_row == 0 && col_3_keys[3].pressed) {
-        oper_menu = 0;
-        current_screen = 1;
+        display_state = DISP_STATE_CURRENT_SCREEN;
         DisplayCurrentScreenInit();
       }
     }
 
-    if (current_screen == 1) {
+    if (display_state == DISP_STATE_CURRENT_SCREEN) {
 
       DisplayScreenSetStatus(STATUS_IDLE);
         
       if (col_3_keys[1].pressed) {
-        oper_menu = 1;
-        current_screen = 0;
+        display_state = DISP_STATE_OPER_MENU;
         DisplayOperMenuInit();
         DisplayMenuSelect(0);
+      }
+
+      if (col_3_keys[2].pressed) {
+        display_state = DISP_STATE_SET_CURRENT;
       }
     }
 
@@ -985,7 +989,7 @@ void StartLoadControlTask(void *argument)
     
 
 
-    if (current_screen) {
+    if (display_state == DISP_STATE_CURRENT_SCREEN) {
 
       voltage_filtered = MAUpdate(&voltage_filter, voltage);
       current_filtered = MAUpdate(&current_filter, current);

@@ -5,6 +5,7 @@
 #include "cmsis_os.h"
 
 #include <stdio.h>
+#include <string.h>
 
 
 
@@ -183,6 +184,115 @@ inline void DisplayScreenSetPower(unsigned power) {
   ssd1306_WriteString(power_str, Font_11x18, White);
 }
 
-inline void DisplayInputForm_2point3() {
 
+
+static void InputFormClearArea(uint8_t top, uint8_t bottom) {
+
+  for (uint8_t y = top; y <= bottom; y++) {
+      ssd1306_Line(0, y, 127, y, Black);
+  }
 }
+
+static void InputFormDrawNumber(const InputFormState* form, char* unit) {
+
+  uint8_t digitCount = form->integerDigits + form->precision;
+
+  if (digitCount == 0 || digitCount > INPUT_MAX_DIGITS)
+      return;
+
+  char buffer[INPUT_MAX_DIGITS + 2];
+  uint8_t pos = 0;
+
+  for (uint8_t i = 0; i < digitCount; i++) {
+
+      buffer[pos++] = '0' + form->digits[i];
+
+      if (form->precision > 0 &&
+          i == form->integerDigits - 1) {
+
+          buffer[pos++] = '.';
+      }
+  }
+
+  buffer[pos] = '\0';
+
+  uint8_t numberWidth = pos * 11;
+  uint8_t unitWidth = strlen(unit) * 11;
+
+  uint8_t spacing = (unitWidth > 0) ? 6 : 0;
+  uint8_t totalWidth = numberWidth + unitWidth + spacing;
+
+  uint8_t startX = (128 - totalWidth) / 2;
+
+  ssd1306_SetCursor(startX, 29);
+  ssd1306_WriteString(buffer, Font_11x18, White);
+
+  if (unitWidth > 0) {
+      ssd1306_SetCursor(startX + numberWidth + spacing, 29);
+      ssd1306_WriteString(unit, Font_11x18, White);
+  }
+
+  uint8_t cursorPosition = form->cursor;
+
+  if (cursorPosition >= digitCount)
+      cursorPosition = digitCount - 1;
+
+  if (form->precision > 0 &&
+      cursorPosition >= form->integerDigits) {
+
+      cursorPosition++;
+  }
+
+  uint8_t cursorX = startX + cursorPosition * 11;
+
+  ssd1306_Line(cursorX, 50, cursorX + 8, 50, White);
+}
+
+void InputFormOpen(InputFormState* form, const uint8_t* initialDigits, uint8_t integerDigits,
+  uint8_t precision, uint32_t maxScaled) {
+
+  uint8_t count = integerDigits + precision;
+
+  if (count == 0 || count > INPUT_MAX_DIGITS)
+      return;
+
+  memset(form->digits, 0, sizeof(form->digits));
+
+  memcpy(form->digits, initialDigits, count);
+
+  form->integerDigits = integerDigits;
+  form->precision = precision;
+  form->cursor = 0;
+  form->maxScaled = maxScaled;
+  form->active = true;
+}
+
+inline void InputFormDraw(const InputFormState* form, char* title, char* unit) {
+
+  if (!form->active)
+      return;
+
+  InputFormClearArea(12, 63);
+
+  uint8_t titleWidth = strlen(title) * 7;
+  uint8_t titleX = (128 - titleWidth) / 2;
+
+  ssd1306_SetCursor(titleX, 15);
+  ssd1306_WriteString(title, Font_7x10, White);
+
+  InputFormDrawNumber(form, unit);
+}
+
+inline void InputFormDrawValue(const InputFormState* form, char* unit) {
+
+  if (!form->active)
+      return;
+
+  InputFormClearArea(27, 51);
+  InputFormDrawNumber(form, unit);
+}
+
+inline void InputFormClear(void) {
+  InputFormClearArea(12, 63);
+}
+
