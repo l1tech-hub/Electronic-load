@@ -110,16 +110,16 @@ inline void DisplayScreenSetStatus(LoadStatus status) {
   ssd1306_SetCursor(52, 0);
 
   switch (status) {
-    case idle: 
+    case STATUS_IDLE: 
       ssd1306_WriteString("idle", Font_7x10, White);
       break;
-    case running: 
+    case STATUS_RUNNING: 
       ssd1306_WriteString("running", Font_7x10, White);
       break;
-    case overheat:
+    case STATUS_OVERHEAT:
       ssd1306_WriteString("overheat", Font_7x10, White);
       break;
-    case error: 
+    case STATUS_ERROR: 
       ssd1306_WriteString("error", Font_7x10, White);
       break;
   }                
@@ -181,4 +181,8 @@ inline void DisplayScreenSetPower(unsigned power) {
   ssd1306_FillRectangle(84, 46, 118, 64, Black);
   ssd1306_SetCursor(84 + shift * 11, 46);
   ssd1306_WriteString(power_str, Font_11x18, White);
+}
+
+inline void DisplayInputForm_2point3() {
+
 }

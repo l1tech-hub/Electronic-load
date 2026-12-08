@@ -5,7 +5,7 @@
 
 
 
-#define MA_FILTER_SIZE 16
+#define MA_FILTER_SIZE 24
 
 
 

@@ -23,11 +23,13 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include <math.h>
+
 #include "stm32g4xx_hal_gpio.h"
 
 #include "ssd1306.h"
 #include "Display.h"
-#include "KeyboadRead.h"
+#include "KeyboardRead.h"
 #include "NTC.h"
 #include "MovingAverage.h"
 
@@ -44,7 +46,7 @@ typedef StaticEventGroup_t osStaticEventGroupDef_t;
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
-#define LOAD_CONTROL_TASK_PERIOD 25      // milliseconds
+#define LOAD_CONTROL_TASK_PERIOD 20      // milliseconds
 #define INPUT_TASK_PERIOD        100     // milliseconds
 
 #define DISPLAY_READY (1U << 0)
@@ -887,8 +889,7 @@ void StartInputTask(void *argument)
 
     if (current_screen == 1) {
 
-      DisplayScreenSetStatus(idle);
-      DisplayScreenSetPower(90);
+      DisplayScreenSetStatus(STATUS_IDLE);
         
       if (col_3_keys[1].pressed) {
         oper_menu = 1;
@@ -930,10 +931,14 @@ void StartLoadControlTask(void *argument)
   float voltage;
   float temperature;
   float current;
+  float power;
 
   MovingAverage voltage_filter;
   MovingAverage current_filter;
   MovingAverage temperature_filter;
+  float voltage_filtered;
+  float current_filtered;
+  float temperature_filtered;
   MAInit(&voltage_filter);
   MAInit(&current_filter);
   MAInit(&temperature_filter);
@@ -962,11 +967,41 @@ void StartLoadControlTask(void *argument)
 
     current = (float)adc_current * (REF_VOLTAGE / 16380.0 * CURRENT_SNS_COEF);
 
+    power = voltage * current;
+
+
+
+    if (temperature <= 30) 
+      FanSetDuty(0);
+    else if (temperature >= 32 && temperature <= 43)
+      FanSetDuty(25);
+    else if (temperature >= 45 && temperature <= 52)
+      FanSetDuty(50);
+    else if (temperature >= 54 && temperature <= 63)
+      FanSetDuty(75);
+    else if (temperature >= 65)
+      FanSetDuty(100);
+
+    
+
+
     if (current_screen) {
 
-      DisplayScreenSetVoltage(MAUpdate(&voltage_filter, voltage));
-      DisplayScreenSetCurrent(MAUpdate(&current_filter, current));
-      DisplayScreenSetTemperature((unsigned)MAUpdate(&temperature_filter, temperature));
+      voltage_filtered = MAUpdate(&voltage_filter, voltage);
+      current_filtered = MAUpdate(&current_filter, current);
+      temperature_filtered = MAUpdate(&temperature_filter, temperature);
+
+      if (fabs(voltage_filtered - voltage) < 0.1)
+        DisplayScreenSetVoltage(voltage_filtered);
+      else
+        DisplayScreenSetVoltage(voltage);
+      if (fabs(current_filtered - current) < 0.1)
+        DisplayScreenSetCurrent(current_filtered);
+      else
+        DisplayScreenSetCurrent(current);
+
+      DisplayScreenSetTemperature((unsigned)temperature_filtered);
+      DisplayScreenSetPower((unsigned)power);
     }
 
 

@@ -1,18 +1,28 @@
 #ifndef DISPLAY
 #define DISPLAY
 
-
-
 #include <stdint.h>
+#include <stdbool.h>
 
 
 
 typedef enum{
-  idle,
-  running,
-  overheat,
-  error
+  STATUS_IDLE,
+  STATUS_RUNNING,
+  STATUS_OVERHEAT,
+  STATUS_ERROR
 } LoadStatus;
+
+typedef struct {
+    float value;
+    float min;
+    float max;
+    float step;
+
+    uint8_t precision;
+    bool active;
+} InputFormState;
+
 
 
 void DisplayOperMenuInit();
